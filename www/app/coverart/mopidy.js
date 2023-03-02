@@ -22,8 +22,10 @@
       var settings = connection.settings();
       var resolve = settings.webSocketUrl ? function(image) {
         if (image.uri.charAt(0) == '/') {
-          var match = /^wss?:\/\/([^\/]+)/.exec(settings.webSocketUrl);
-          return angular.extend({uri: 'http://' + match[1] + image.uri});
+          // use the Mopidy server's host and port, without credentials
+          var url = new URL(settings.webSocketUrl);
+          var scheme = url.protocol === 'wss:' ? 'https:' : 'http:';
+          return angular.extend({}, image, {uri: scheme + '//' + url.host + image.uri});
         } else {
           return image;
         }
