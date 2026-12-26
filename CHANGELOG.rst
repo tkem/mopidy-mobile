@@ -1,3 +1,31 @@
+2.0.0 (UNRELEASED)
+------------------
+
+- Require Python >= 3.13 and Mopidy >= 4.0.0 for the Web client
+  (breaking change).
+
+- Require Android 7.0 or greater for the Cordova app (breaking
+  change).
+
+- Fix app not responding after a menu entry opens a popup.
+
+- Fix cover art URLs for Mopidy servers accessed via HTTPS.
+
+- Remove ``last.fm`` cover art provider (Last.fm Pro tier required).
+
+- Render only ``index.html`` and ``manifest.json`` as templates.
+
+- Various translation improvements.
+
+- Various server discovery improvements.
+
+- Minor ``manifest.json`` improvements.
+
+- Update build environment.
+
+- Update dependencies.
+
+
 1.11.0 2025-02-02
 -----------------
 
@@ -177,7 +205,7 @@
 
 - Limit number of URIs per ``get_images()`` request.
 
-- Handle empty image URLs in `last.fm` response.
+- Handle empty image URLs in ``last.fm`` response.
 
 
 1.6.10 2016-03-01
@@ -185,7 +213,7 @@
 
 - Wrap list item text in track info popup.
 
-- Add Spanish and Catalan translations provided by `slimer`.
+- Add Spanish and Catalan translations provided by ``slimer``.
 
 - Improve caching behavior for search results.
 
@@ -198,7 +226,7 @@
 
 - Show URI if no name is set for metadata models.
 
-- Upgrade `Cordova` to v6.0.0.
+- Upgrade ``Cordova`` to v6.0.0.
 
 
 1.6.8 2016-01-25
@@ -216,7 +244,7 @@
 
 - Translate library root in view title.
 
-- Preload `icomoon` icon font.
+- Preload ``icomoon`` icon font.
 
 
 1.6.6 2016-01-17
@@ -237,7 +265,7 @@
 1.6.5 2016-01-05
 ----------------
 
-- Upgrade `ionic` to v1.2.4.
+- Upgrade ``ionic`` to v1.2.4.
 
 - Form input and CSS cleanups.
 
@@ -322,7 +350,7 @@
 
 - Correct splash screen alignment.
 
-- Upgrade `ionic` to v1.1.0.
+- Upgrade ``ionic`` to v1.1.0.
 
 
 1.3.0 2015-07-07
@@ -366,6 +394,7 @@
 
 - Add server management in Android app.
 
+
 1.0.0 2015-06-05
 ----------------
 
@@ -373,7 +402,7 @@
 
 - Add three-state repeat button.
 
-- Add `ZeroConf` cordova plugin.
+- Add ``ZeroConf`` cordova plugin.
 
 - New logo/icon.
 
@@ -381,11 +410,11 @@
 0.10.7 2015-06-01
 -----------------
 
-- Various logging improvements,
+- Various logging improvements.
 
 - Fix CSS color for anchor items.
 
-- Add platform information to `About` screen.
+- Add platform information to ``About`` screen.
 
 - Delay hiding of splash screen in Android app.
 
@@ -401,9 +430,9 @@
 
 - Add workaround for loading overlay issues.
 
-- Start using Mopidy v1.1 `tlid` methods.
+- Start using Mopidy v1.1 ``tlid`` methods.
 
-- Add `ngCordova`.
+- Add ``ngCordova``.
 
 
 0.10.4 2015-05-24
@@ -441,7 +470,7 @@
 0.10.1 2015-05-22
 -----------------
 
-- Use `angular.js` template cache.
+- Use ``angular.js`` template cache.
 
 
 0.10.0 2015-05-22
@@ -451,9 +480,9 @@
 
 - Detect browser language.
 
-- Upgrade `ionic` to version `1.0.0`.
+- Upgrade ``ionic`` to version ``1.0.0``.
 
-- Integrate `angular-local-storage`.
+- Integrate ``angular-local-storage``.
 
 - Various bug fixes and UI improvements.
 
@@ -471,7 +500,7 @@
 0.9.3 2015-05-07
 ----------------
 
-- Add `cordova-plugin-splashscreen` to Android app.
+- Add ``cordova-plugin-splashscreen`` to Android app.
 
 - Enable caching for playback view.
 
@@ -481,9 +510,9 @@
 
 - Display playlist schemes/backends.
 
-- Upgrade `ionic` to `1.0.0-rc.5`.
+- Upgrade ``ionic`` to ``1.0.0-rc.5``.
 
-- Upgrade `cordova` to version `5.0.0`.
+- Upgrade ``cordova`` to version ``5.0.0``.
 
 
 0.9.2 2015-04-25
@@ -495,7 +524,7 @@
 
 - Add missing translations.
 
-- Upgrade `ionic` framework to 1.0.0-rc.4.
+- Upgrade ``ionic`` framework to 1.0.0-rc.4.
 
 
 0.9.1 2015-04-25
@@ -517,9 +546,9 @@
 
 - Replace tracklist option buttons with popover menu (bye-bye pacman).
 
-- Remove `icomoon` icon font.
+- Remove ``icomoon`` icon font.
 
-- Upgrade `ionic` to v1.0.0-rc2.
+- Upgrade ``ionic`` to v1.0.0-rc2.
 
 
 0.8.7 2015-04-01
@@ -531,7 +560,7 @@
 0.8.6 2015-03-25
 ----------------
 
-- Handle `streamTitleChanged` events.
+- Handle ``streamTitleChanged`` events.
 
 - Fix exception for missing cover art.
 
@@ -541,7 +570,7 @@
 
 - Switch to Mopidy v1.0 ``playlists`` API.
 
-- Use Mopidy.v1.0 `uris` parameter with ``library.lookup()`` and
+- Use Mopidy.v1.0 ``uris`` parameter with ``library.lookup()`` and
   ``tracklist.add()``.
 
 
@@ -550,13 +579,13 @@
 
 - Fix search query.
 
-- Adapt `Mopidy.js` shims to Mopidy v1.0 interface.
+- Adapt ``Mopidy.js`` shims to Mopidy v1.0 interface.
 
 
 0.8.3 2015-03-13
 ----------------
 
-- Add `css/images` to PyPI package.
+- Add ``css/images`` to PyPI package.
 
 
 0.8.2 2015-03-13
@@ -592,7 +621,7 @@
 
 - Manage multiple server connections in app.
 
-- Prepare for new Mopidy `mixer` API.
+- Prepare for new Mopidy ``mixer`` API.
 
 - Various UI improvements.
 
@@ -614,13 +643,13 @@
 
 - Refactor popover menus and handle language change.
 
-- Add `actions` service.
+- Add ``actions`` service.
 
 
 0.6.0 2015-02-10
 ----------------
 
-- Add `icomoon` icon font.
+- Add ``icomoon`` icon font.
 
 - Sort playlists by name.
 
@@ -634,7 +663,7 @@
 
 - Configure WebServer URL for use with reverse proxies.
 
-- Bundle `.js` files for faster page loads.
+- Bundle ``.js`` files for faster page loads.
 
 - Use versioned URLs to improve browser caching.
 
@@ -654,9 +683,9 @@
 
 - Merge and sort multiple search results.
 
-- Reload playlists on `event:playlistChanged`.
+- Reload playlists on ``event:playlistChanged``.
 
-- Add `debug` setting.
+- Add ``debug`` setting.
 
 - Add build script for Android app.
 
@@ -670,7 +699,7 @@
 
 - CSS cleanup: class names, thumbnail size, menu styles.
 
-- Check for missing resources in `setup.py`.
+- Check for missing resources in ``setup.py``.
 
 
 0.2.2 2015-01-27

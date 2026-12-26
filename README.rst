@@ -17,7 +17,7 @@ In a nutshell, Mopidy Mobile lets you
 - browse and search your entire Mopidy music library.
 - search within selected directories only.
 - edit the tracks in the current tracklist.
-- create and edit playlists (requires Mopidy server v1.x).
+- create and edit playlists.
 - retrieve cover art from selected online resources.
 - choose from multiple available user interface languages.
 
@@ -151,7 +151,7 @@ Project Resources
 License
 ------------------------------------------------------------------------
 
-Copyright (c) 2015-2025 Thomas Kemmer.
+Copyright (c) 2015-2026 Thomas Kemmer.
 
 Translations: `slimer <https://github.com/slimer/>`_ (Español,
 Català), `Andrzej Raczkowski <https://github.com/araczkowski/>`_
