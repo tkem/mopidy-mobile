@@ -1,0 +1,116 @@
+name: CI
+
+on: [push, pull_request, workflow_dispatch]
+
+# No permissions by default; each job requests what it needs.
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: read # Check out the repository.
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The Web client is not under version control, so generate it first;
+      # otherwise it would be missing from the package.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run dist
+      - uses: hynek/build-and-inspect-python-package@67230f7b8410ae0052b39c1efc89d89fff43ff10 # v3.0.2
+
+  main:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: "pytest (3.13)"
+            python: "3.13"
+            tox: "py"
+          - name: "pytest (3.14)"
+            python: "3.14"
+            tox: "py"
+          - name: "pytest (3.15)"
+            python: "3.15"
+            tox: "py"
+            coverage: true
+          - name: "ruff check"
+            python: "3.15"
+            tox: "ruff"
+          - name: "ruff format"
+            python: "3.15"
+            tox: "ruff-format"
+
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-26.04
+    # Deliberately unpinned, as in Mopidy itself: the image only provides
+    # system libraries, Python is installed by uv.
+    container: ghcr.io/mopidy/ci:latest
+    permissions:
+      contents: read # Check out the repository.
+    env:
+      PYTHON: ${{ matrix.python }}
+      TOX_ENV: ${{ matrix.tox }}
+      UV_PYTHON_PREFERENCE: only-managed
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+      - run: uv python install "$PYTHON"
+      - run: uvx --python "$PYTHON" --with tox-uv tox -e "$TOX_ENV"
+        if: ${{ ! matrix.coverage }}
+      - run: uvx --python "$PYTHON" --with tox-uv tox -e "$TOX_ENV" -- --cov-report=xml
+        if: ${{ matrix.coverage }}
+      - uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
+        if: ${{ matrix.coverage }}
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+
+  android:
+    name: Android app
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read # Check out the repository.
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      # cordova-android 15 requires JDK 17, Android SDK 36 and build
+      # tools 36, and uses Gradle to create the project's Gradle wrapper.
+      # The Android SDK is already provided by the runner image.
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@748248ddd2a24f49513d8f472f81c3a07d4d50e1 # v4.4.4
+        with:
+          gradle-version: 8.14.2
+      # Also installs the Web libraries via Bower and npm (postinstall).
+      - run: npm ci
+      - run: npm run sass
+      - run: npx cordova platform add android
+      - run: npx cordova requirements android
+      - run: npx cordova build android --debug
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: mopidy-mobile-debug
+          path: platforms/android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
