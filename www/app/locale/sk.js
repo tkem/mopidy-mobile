@@ -4,7 +4,7 @@
   module.config(function(localeProvider) {
     localeProvider.locale('sk', {
       language: 'sk',
-      displayName: 'Slovak',
+      displayName: 'Slovenčina',
       messages: {
         'About': 'O programe',
         'Add server': 'Pridať server',
@@ -25,7 +25,6 @@
         'Composer': 'Skladateľ',
         'Configured servers': 'Nakonfigurované servre',
         'ConnectionError': 'Chyba pripojenia',
-        'Consume mode': 'Užívateľský režim',
         'Cover art': 'Cover art',
         'Create playlist': 'Vytvor playlist',
         'Date': 'Dátum',
@@ -70,7 +69,6 @@
         'Request timeout': 'Čas požiadavky vypršal...',
         'Reset all settings to default values and restart application': 'Obnovovenie výrobných nastavení a reštart',
         'Reset': 'Reštart',
-        'Restart application': 'Reštart aplikácie',
         'Restart': 'Reštart',
         'Retry': 'Opakuj',
         'Save as': 'Uložiť ako',
@@ -78,7 +76,7 @@
         'Search here': 'Vyhľadávanie tu',
         'Search results': 'Výsledky vyhľadávania',
         'Search term': 'Podmienky vyhľadávania',
-        'Search {name}': 'Hľadaj {názov}',
+        'Search {name}': 'Hľadaj {name}',
         'Search': 'Vyhľadávanie',
         'Secure connection': 'Zabezpečené pripojenie',
         'ServerError': 'Chyba servera',
@@ -98,8 +96,8 @@
         'URI': 'URI',
         'URL': 'URL',
         'Volume keys': 'Hlasitosť',
-        '{count} seconds': '{počet, plural, =1{1 sekunda} =2{2 sekundy} =3{3 sekundy} =4{4 sekundy} other{# sekund}}',
-        '{count} tracks': '{počet, plural, =0{skladieb} =1{1 skladba} =2{2 skladby} =3{3 skladby} =4{4 skladby} other{# skladieb}}',
+        '{count} seconds': '{count, plural, one{1 sekunda} few{# sekundy} other{# sekúnd}}',
+        '{count} tracks': '{count, plural, =0{Žiadne skladby} one{1 skladba} few{# skladby} other{# skladieb}}',
         '{index} of {count}': '{index} z {count}',
       }
     });
