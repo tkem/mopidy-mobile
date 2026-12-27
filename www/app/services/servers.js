@@ -41,19 +41,20 @@
           $log.debug('Zeroconf:' + obj.action, obj);
           switch (obj.action) {
             case 'added':
+              // service's address and port are not known yet
               break;
             case 'resolved':
               server = createServer(obj.service);
               if (server && !(server.url in detected)) {
                 detected[server.url] = server;
-                notify(obj.action, server);
+                notify('added', server);
               }
               break;
             case 'removed':
               server = createServer(obj.service);
               if (server && server.url in detected) {
                 delete detected[server.url];
-                notify(obj.action, server);
+                notify('removed', server);
               }
               break;
           }
