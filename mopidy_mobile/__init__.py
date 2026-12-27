@@ -1,4 +1,5 @@
 import os
+import pathlib
 import re
 
 from mopidy import config, ext
@@ -18,7 +19,7 @@ class Extension(ext.Extension):
         return schema
 
     def get_default_config(self):
-        return config.read(os.path.join(os.path.dirname(__file__), "ext.conf"))
+        return config.read(pathlib.Path(__file__).parent / "ext.conf")
 
     def setup(self, registry):
         registry.add("http:app", {"name": "mobile", "factory": self.factory})
