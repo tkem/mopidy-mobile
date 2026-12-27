@@ -77,6 +77,7 @@ jobs:
     env:
       PYTHON: ${{ matrix.python }}
       TOX_ENV: ${{ matrix.tox }}
+      SKIP_CLIENT_TESTS: "1" # The Web client is not generated in this job.
       UV_PYTHON_PREFERENCE: only-managed
 
     steps:
