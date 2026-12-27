@@ -89,3 +89,21 @@ class WebConfigTest(tornado.testing.AsyncHTTPTestCase):
     def test_default_port(self):
         response = self.fetch("/manifest.json", headers={"Host": "music.local"})
         self.assertEqual(json.loads(response.body)["name"], "Music on music.local:80")
+
+
+class WebEscapingTest(tornado.testing.AsyncHTTPTestCase):
+    title = 'Rock & Roll "live" <1> back\\slash'
+
+    def get_app(self):
+        return make_app(self.title, "")
+
+    def test_manifest_title_is_json_encoded(self):
+        response = self.fetch("/manifest.json")
+        self.assertEqual(json.loads(response.body)["name"], self.title)
+
+    def test_index_title_is_html_escaped(self):
+        body = self.fetch("/index.html").body.decode()
+        self.assertIn(
+            "<title>Rock &amp; Roll &quot;live&quot; &lt;1&gt; back\\slash</title>",
+            body,
+        )
