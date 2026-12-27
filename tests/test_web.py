@@ -1,0 +1,91 @@
+import json
+import os
+import tempfile
+import urllib.parse
+
+import tornado.testing
+import tornado.web
+
+import mopidy_mobile
+from mopidy_mobile import Extension
+from mopidy_mobile.web import IndexHandler
+
+WWW = os.path.join(os.path.dirname(mopidy_mobile.__file__), "www")
+
+
+def make_app(title, ws_url):
+    config = {"mobile": {"enabled": True, "title": title, "ws_url": ws_url}}
+    return tornado.web.Application(Extension().factory(config, None))
+
+
+class WebTest(tornado.testing.AsyncHTTPTestCase):
+    def get_app(self):
+        return make_app("Mopidy Mobile on $hostname", "")
+
+    def test_root_redirects_to_index(self):
+        response = self.fetch("/", follow_redirects=False)
+        self.assertEqual(response.code, 301)
+        self.assertEqual(response.headers["Location"], "index.html")
+
+    def test_index(self):
+        response = self.fetch("/index.html", headers={"Host": "music.local:6680"})
+        self.assertEqual(response.code, 200)
+        body = response.body.decode()
+        self.assertIn("<title>Mopidy Mobile on music.local</title>", body)
+        self.assertIn('data-web-socket-url=""', body)
+        self.assertIn(f'data-version="{Extension.version}"', body)
+
+    def test_manifest(self):
+        response = self.fetch("/manifest.json", headers={"Host": "music.local"})
+        self.assertEqual(response.code, 200)
+        manifest = json.loads(response.body)
+        self.assertEqual(manifest["name"], "Mopidy Mobile on music.local")
+
+    def test_static_file(self):
+        response = self.fetch("/images/icon-72x72.png")
+        self.assertEqual(response.code, 200)
+        self.assertEqual(response.headers["Content-Type"], "image/png")
+
+    def test_missing_files(self):
+        for path in ("/nosuch.html", "/nosuch.json", "/nosuch.js", "/app/x.html"):
+            with self.subTest(path=path):
+                self.assertEqual(self.fetch(path).code, 404)
+
+    def test_templates_outside_www_are_not_rendered(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            for name in ("secret.json", "secret.html", "index.html", "manifest.json"):
+                filename = os.path.join(tmpdir, name)
+                with open(filename, "w") as f:
+                    f.write('{"secret": "{{ 6 * 7 }}"}')
+                relpath = os.path.relpath(filename, WWW)
+                for path in (
+                    "/" + relpath,
+                    "/" + urllib.parse.quote(relpath, safe=""),
+                    "/" + relpath.replace("../", "%2e%2e/"),
+                ):
+                    with self.subTest(path=path):
+                        response = self.fetch(path)
+                        self.assertIn(response.code, (403, 404))
+                        self.assertNotIn(b"secret", response.body)
+                        self.assertNotIn(b"42", response.body)
+
+    def test_only_known_templates_are_rendered(self):
+        self.assertEqual(IndexHandler.templates, ("index.html", "manifest.json"))
+        for name in IndexHandler.templates:
+            with self.subTest(name=name):
+                self.assertTrue(os.path.isfile(os.path.join(WWW, name)))
+
+
+class WebConfigTest(tornado.testing.AsyncHTTPTestCase):
+    def get_app(self):
+        return make_app("Music on $hostname:$port", "ws://music.local:6680/mopidy/ws")
+
+    def test_title_and_ws_url(self):
+        response = self.fetch("/index.html", headers={"Host": "music.local:6680"})
+        body = response.body.decode()
+        self.assertIn("<title>Music on music.local:6680</title>", body)
+        self.assertIn('data-web-socket-url="ws://music.local:6680/mopidy/ws"', body)
+
+    def test_default_port(self):
+        response = self.fetch("/manifest.json", headers={"Host": "music.local"})
+        self.assertEqual(json.loads(response.body)["name"], "Music on music.local:80")

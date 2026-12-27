@@ -59,4 +59,8 @@ reportUnnecessaryTypeIgnoreComment = "error"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-filterwarnings = ["error:::mopidy_mobile"]
+filterwarnings = [
+    "error:::mopidy_mobile",
+    # Mopidy subclasses its own deprecated types at import time.
+    "ignore:Use ReleaseDate instead:DeprecationWarning:mopidy.types",
+]
