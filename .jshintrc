@@ -2,6 +2,7 @@
   "curly": true,
   "eqeqeq": false,
   "eqnull": true,
+  "esversion": 6,
   "expr": true,
   "immed": true,
   "noarg": true,

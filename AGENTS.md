@@ -3,7 +3,7 @@
 Mopidy Web client extension for mobile devices, and a Cordova app for Android built
 from the same sources. The extension (`mopidy_mobile/`) is pure Python ≥ 3.13 without
 annotations, depends on Mopidy ≥ 4 only, and serves the client with Tornado. The
-client (`www/app/`) is Ionic v1 and AngularJS 1.5 in plain ES5; `merges/android/`
+client (`www/app/`) is Ionic v1 and AngularJS 1.5 in plain ES2015; `merges/android/`
 overrides files for the app. Single maintainer; `master` is the release branch and
 `develop` the integration branch that PRs target. Code reviews follow
 `.github/copilot-instructions.md`.
@@ -41,9 +41,9 @@ Coverage is reported to Codecov and is low; see `.github/copilot-review.md`.
 - Python: `ruff check` and `ruff format` with the default rules; no `noqa` comments
   and no type annotations; keep the code compatible with pyright's `standard` mode
   where it is cheap to do so. Private state uses double-underscore names.
-- JavaScript: ES5 only (jshint's default; `.jshintrc` adds single quotes and
-  `curly`), one IIFE per file that receives its AngularJS module. There is no
-  transpiler, so no arrow functions, `let`, `const` or template strings.
+- JavaScript: ES2015 (`.jshintrc`: `esversion: 6`, single quotes, `curly`) without a
+  transpiler, so nothing newer such as `async`; one IIFE per file that receives its
+  AngularJS module. Injected functions that use `this` stay plain functions.
 - Dependency injection uses bare parameter names (`/* @ngInject */`); the bundle is
   built with `mangle: false`, so never enable mangling or minify injected names.
 - Templates are `www/app/**/*.html`; every user-visible string goes through
