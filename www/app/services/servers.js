@@ -28,6 +28,14 @@
         }
       }
 
+      function findServer(name) {
+        return Object.keys(detected).map(function(url) {
+          return detected[url];
+        }).filter(function(server) {
+          return server.name === name;
+        })[0] || null;
+      }
+
       function notify(action, server) {
         $rootScope.$applyAsync(function(scope) {
           scope.$broadcast('servers:' + action, angular.copy(server));
@@ -51,7 +59,8 @@
               }
               break;
             case 'removed':
-              server = createServer(obj.service);
+              // service's address and port may no longer be known
+              server = createServer(obj.service) || findServer(obj.service.name);
               if (server && server.url in detected) {
                 delete detected[server.url];
                 notify('removed', server);
