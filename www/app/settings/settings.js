@@ -296,6 +296,14 @@
       }
     });
 
+    // last.fm cover art is no longer available
+    var coverartServices = settings.get({}).coverart;
+    if (coverartServices && coverartServices.indexOf('lastfm') !== -1) {
+      settings.extend({coverart: coverartServices.filter(function(name) {
+        return name !== 'lastfm';
+      })});
+    }
+
     // TODO: DRY defaults
     var obj = settings.get({
       action: actions.getDefault(),
