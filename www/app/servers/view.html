@@ -1,6 +1,6 @@
 <ion-view cache-view="false" view-title="{{'Mopidy servers' | translate}}">
   <ion-nav-buttons side="secondary">
-    <div ng-switch="settings.servers.length">
+    <div ng-switch="(servers | filter:{auto: false}).length">
       <button class="mopidy-mobile-button-icon mopidy-mobile-icon-create"
               nav-transition="none"
               ng-switch-when="0"
@@ -29,7 +29,7 @@
       <a class="item item-icon-right"
          ng-class="{'item-positive': server.url == webSocketUrl}"
          ng-click="connect(server)"
-         ng-repeat="server in servers | orderBy: name"
+         ng-repeat="server in servers"
          >
         <h2>{{server.name}}</h2>
         <h4>{{server.url}}</h4>
