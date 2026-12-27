@@ -60,6 +60,9 @@ jobs:
             python: "3.15"
             tox: "py"
             coverage: true
+          - name: "pyright"
+            python: "3.15"
+            tox: "pyright"
           - name: "ruff check"
             python: "3.15"
             tox: "ruff"

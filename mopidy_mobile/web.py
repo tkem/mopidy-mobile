@@ -62,7 +62,8 @@ class IndexHandler(tornado.web.RequestHandler):
     def get_template_path(self):
         return self.__path
 
-    def static_url(self, path, **kwargs):
+    def static_url(self, path, include_host=None, **kwargs):
+        # URLs are relative to the page, so there is no host to include
         return StaticHandler.make_static_url(
             {"static_url_prefix": "", "static_path": self.__path}, path, **kwargs
         )

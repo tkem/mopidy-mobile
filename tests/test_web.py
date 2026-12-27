@@ -139,6 +139,21 @@ class WebConfigTest(tornado.testing.AsyncHTTPTestCase):
                 title = json.loads(response.body)["name"]
                 self.assertEqual(title, "Music on music.local:" + port)
 
+    def test_ipv6_host(self):
+        for headers, title in (
+            ({"Host": "[::1]:6680"}, "Music on [::1]:6680"),
+            ({"Host": "[::1]"}, "Music on [::1]:80"),
+            ({"Host": "[2001:db8::1]:8443"}, "Music on [2001:db8::1]:8443"),
+            ({"Host": "[2001:db8::1]"}, "Music on [2001:db8::1]:80"),
+            (
+                {"Host": "[2001:db8::1]", "X-Forwarded-Proto": "https"},
+                "Music on [2001:db8::1]:443",
+            ),
+        ):
+            with self.subTest(headers=headers):
+                response = self.fetch("/manifest.json", headers=headers)
+                self.assertEqual(json.loads(response.body)["name"], title)
+
     def test_port_behind_proxy(self):
         headers = {"Host": "music.local:8443", "X-Forwarded-Proto": "https"}
         response = self.fetch("/manifest.json", headers=headers)
@@ -162,3 +177,32 @@ class WebEscapingTest(tornado.testing.AsyncHTTPTestCase):
             "<title>Rock &amp; Roll &quot;live&quot; &lt;1&gt; back\\slash</title>",
             body,
         )
+
+
+class IndexHandlerTest(tornado.testing.AsyncHTTPTestCase):
+    # The handler is routed for every path here, not only for its templates.
+    def setUp(self):
+        tmpdir = tempfile.TemporaryDirectory()
+        self.addCleanup(tmpdir.cleanup)
+        self.path = tmpdir.name
+        for name in ("index.html", "secret.html"):
+            with open(os.path.join(self.path, name), "w") as f:
+                f.write("{{ title }} {{ 6 * 7 }}")
+        super().setUp()
+
+    def get_app(self):
+        config = {"mobile": {"enabled": True, "title": "Mopidy", "ws_url": ""}}
+        args = {"config": config, "path": self.path}
+        return tornado.web.Application([(r"/(.*)", IndexHandler, args)])
+
+    def test_known_template_is_rendered(self):
+        response = self.fetch("/index.html")
+        self.assertEqual(response.code, 200)
+        self.assertEqual(response.body, b"Mopidy 42")
+
+    def test_other_files_are_not_rendered(self):
+        for path in ("/secret.html", "/nosuch.html", "/", "/../index.html"):
+            with self.subTest(path=path):
+                response = self.fetch(path)
+                self.assertEqual(response.code, 404)
+                self.assertNotIn(b"42", response.body)
