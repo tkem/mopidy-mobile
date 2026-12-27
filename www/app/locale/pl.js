@@ -25,7 +25,6 @@
         'Composer': 'Kompozytor',
         'Configured servers': 'Skonfigurowane serwery',
         'ConnectionError': 'Błąd połączenia',
-        'Consume mode': 'Tryb usuwania',
         'Cover art': 'Okładka',
         'Create playlist': 'Dodaj listę odtwarzania',
         'Date': 'Data',
@@ -70,7 +69,6 @@
         'Request timeout': 'Limit czasu połączenia',
         'Reset all settings to default values and restart application': 'Zresetuj wszystkie ustawienia do wartości domyślnych i ponownie uruchom aplikację',
         'Reset': 'Zresetuj',
-        'Restart application': 'Zrestartuj aplikację',
         'Restart': 'Zrestartuj',
         'Retry': 'Spróbuj ponownie',
         'Save as': 'Zapisz jako',
@@ -98,8 +96,8 @@
         'URI': 'URI',
         'URL': 'URL',
         'Volume keys': 'Klawisze głośności',
-        '{count} seconds': '{count, plural, one{1 sekunda} other{# sekund}}',
-        '{count} tracks': '{count, plural, =0{Brak utworów} one{1 utwór} other{# utwory}}',
+        '{count} seconds': '{count, plural, one{1 sekunda} few{# sekundy} many{# sekund} other{# sekundy}}',
+        '{count} tracks': '{count, plural, =0{Brak utworów} one{1 utwór} few{# utwory} many{# utworów} other{# utworu}}',
         '{index} of {count}': '{index} z {count}',
       }
     });
