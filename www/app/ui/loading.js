@@ -23,7 +23,7 @@
         hide: function() {
           if (--count === 0) {
             if (options.delay) {
-              // see http://forum.ionicframework.com/t/ionicloading-bug/8001
+              // see https://forum.ionicframework.com/t/ionicloading-bug/8001
               $timeout(function() {
                 var body = angular.element(document.body);
                 if (!count && body.hasClass('loading-active')) {

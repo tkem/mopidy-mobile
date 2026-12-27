@@ -4,8 +4,8 @@ Mopidy Mobile
 Mopidy Mobile is a simple, easy to use remote that lets you fully
 control a Mopidy_ music server from your mobile device.  It is
 available as a `Web client extension
-<http://mopidy.readthedocs.org/en/latest/ext/web/>`_ and a `hybrid app
-<http://en.wikipedia.org/wiki/HTML5_in_mobile_devices#Hybrid_Mobile_Apps>`_
+<https://mopidy.com/ext/>`_ and a `hybrid app
+<https://en.wikipedia.org/wiki/Mobile_app#Hybrid_app>`_
 for Android version 7.0 and later.  Users of older Android versions
 may still access the Web extension using Google's `Chrome browser
 <https://play.google.com/store/apps/details?id=com.android.chrome>`_.
@@ -74,9 +74,9 @@ Building from Source
 ------------------------------------------------------------------------
 
 Mopidy Mobile is built using `Ionic v1
-<http://ionicframework.com/docs/v1/>`_, `AngularJS
+<https://ionicframework.com/docs/v1/>`_, `AngularJS
 <https://angularjs.org/>`_ and `Apache Cordova
-<http://cordova.apache.org/>`_, so it is recommended to familiarize
+<https://cordova.apache.org/>`_, so it is recommended to familiarize
 yourself with these before you start.
 
 To build the Mopidy Web extension, you need to have `Node.js
@@ -139,7 +139,7 @@ translations.
 Project Resources
 ------------------------------------------------------------------------
 
-.. image:: http://img.shields.io/pypi/v/Mopidy-Mobile.svg?style=flat
+.. image:: https://img.shields.io/pypi/v/Mopidy-Mobile.svg?style=flat
     :target: https://pypi.python.org/pypi/Mopidy-Mobile/
     :alt: Latest PyPI version
 
@@ -163,11 +163,11 @@ Català), `Andrzej Raczkowski <https://github.com/araczkowski/>`_
 Licensed under the `Apache License, Version 2.0`_.
 
 
-.. _Mopidy: http://www.mopidy.com/
+.. _Mopidy: https://mopidy.com/
 
 .. _PyPI: https://pypi.python.org/pypi/Mopidy-Mobile/
 .. _Issue Tracker: https://github.com/tkem/mopidy-mobile/issues/
 .. _Source Code: https://github.com/tkem/mopidy-mobile/
 .. _Change Log: https://github.com/tkem/mopidy-mobile/blob/master/CHANGELOG.rst
 
-.. _Apache License, Version 2.0: http://www.apache.org/licenses/LICENSE-2.0
+.. _Apache License, Version 2.0: https://www.apache.org/licenses/LICENSE-2.0

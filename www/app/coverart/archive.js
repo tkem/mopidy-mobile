@@ -1,7 +1,7 @@
 ;(function(module) {
   'use strict';
 
-  var baseURI = 'http://coverartarchive.org/release/';
+  var baseURI = 'https://coverartarchive.org/release/';
 
   var mapping = {
     'Album': function(album) {
