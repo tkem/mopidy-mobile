@@ -1,5 +1,5 @@
 {
-  "name": "{{title}}",
+  "name": {% raw json_encode(title) %},
   "start_url": "index.html",
   "display": "standalone",
   "background_color": "#119831",
