@@ -23,6 +23,9 @@ class StaticHandler(tornado.web.StaticFileHandler):
 
 
 class IndexHandler(tornado.web.RequestHandler):
+    # the files in the www directory that are rendered as templates
+    templates = ("index.html", "manifest.json")
+
     def initialize(self, config, path):
         ext_config = config[Extension.ext_name]
         self.__dict = {
@@ -33,6 +36,8 @@ class IndexHandler(tornado.web.RequestHandler):
         self.__title = string.Template(ext_config["title"])
 
     def get(self, path):
+        if path not in self.templates:
+            raise tornado.web.HTTPError(404)
         return self.render(path, title=self.get_title(), **self.__dict)
 
     def get_title(self):

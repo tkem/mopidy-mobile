@@ -1,4 +1,5 @@
 import os
+import re
 
 from mopidy import config, ext
 
@@ -28,9 +29,12 @@ class Extension(ext.Extension):
         from .web import IndexHandler, StaticHandler
 
         path = os.path.join(os.path.dirname(__file__), "www")
+        # Only these files are templates; everything else, including
+        # other HTML and JSON files, is served as a static file, which
+        # also keeps request paths from leaving the www directory.
+        templates = "|".join(re.escape(name) for name in IndexHandler.templates)
         return [
             (r"/", RedirectHandler, {"url": "index.html"}),
-            (r"/(.*\.html)", IndexHandler, {"config": config, "path": path}),
-            (r"/(.*\.json)", IndexHandler, {"config": config, "path": path}),
+            (rf"/({templates})", IndexHandler, {"config": config, "path": path}),
             (r"/(.*)", StaticHandler, {"path": path}),
         ]
