@@ -15,25 +15,45 @@ review process.
 - Name the reviewed tree by its base commit (hash and subject, release tag if any)
   plus "this review commit", never by the review commit's own hash, which changes
   with every rebase; replace stale hashes instead of narrating history. List only
-  interpreter versions actually run.
+  interpreter versions actually run. When a rebase leaves the tree unchanged (`git
+  diff <old> <new>` is empty), earlier checks stand and only CI is looked up again.
 - Keep it brief: under 100 lines, one or two sentences per row, numbers only where
   they decide something, current snapshot only (no comparisons with earlier releases).
   Drop "no issues" sections and Info rows that only restate accepted design. Record
   settled matters under *Maintainer Decisions*. A review changes nothing; fix only
   when asked.
 - `CHANGELOG.rst` is reviewed, never edited: entries are imperative one-liners with
-  ``double backticks`` and no issue numbers, tagged "(breaking change)", "(potentially
-  breaking change)" or "(broken since vX.Y.Z)". Every `Fix #123` commit and every
+  ``double backticks`` and no issue numbers, tagged "(breaking change)" or
+  "(potentially breaking change)" where they apply. Every `Fix #123` commit and every
   user-visible behavior change needs an entry; docs-only, test-only and build work
   is one "Minor/Various ... improvements." or "Update build environment." line each;
-  two blank lines between releases.
+  two blank lines between releases. Never ask a pull request to add an entry: the
+  maintainer writes them, so a missing one is a finding of the review file only.
+  Related fixes may share one "Minor/Various ... improvements." line; that is the
+  maintainer's wording, not a missing entry.
 - Verify before reporting: probe the extension with scripts against a Tornado
   application built from `Extension().factory(config, None)`, and check the client's
   Mopidy calls against the method signatures of the installed `mopidy.core`. Never
-  probe a live Mopidy server that is not your own.
-- The client has no tests and needs a browser, Bower and a Mopidy server to run. A
-  client finding that rests on reading the code alone says so ("by reading"); one
+  probe a live Mopidy server that is not your own. Like that application, Mopidy's
+  HTTP server does not evaluate proxy headers (`xheaders`).
+- Run the tests with the generated client. CI skips its tests (`SKIP_CLIENT_TESTS`),
+  so give the coverage with and without them. Judge a package's contents on one
+  built in a clean clone.
+- Build and run the client in a scratch clone, never in the maintainer's working
+  tree: `npm run dist` first removes the generated client, and the tree may lack
+  `node_modules` or `www/lib`. Say which installs the clone's packages came from.
+- The client has no tests. `npm run lint` checks its sources with jshint and its
+  locale files with `check-locales.js` (same messages and placeholders as `en.js`,
+  plural forms that messageformat.js accepts), also in CI. To run the client, build
+  it with `npm run dist` and serve it from a Mopidy server of your own: the tox
+  environment's `mopidy` with `PYTHONPATH` set to the tree and a temporary config
+  (`127.0.0.1`, a spare port, `output = fakesink`, own data and cache directories).
+  Drive it with headless Chrome over the DevTools protocol, using real mouse events.
+  A client finding that rests on reading the code alone says so ("by reading"); one
   that was reproduced names how (browser, device, Android version, script).
+- Review a pull request on its merge into `develop`, not on its own base, and
+  reproduce the bug it fixes on the unpatched tree first, so that the fix is shown
+  to make the difference.
 - A finding that lets a client read files, run code or reach other hosts is reported
   to the maintainer privately first. Until it is fixed, its row names the location
   and "reported privately" and gives no details, since this file is public.
@@ -47,8 +67,11 @@ review process.
 ## Maintainer Decisions (do not re-raise)
 
 - The generated Web client (`mopidy_mobile/www` apart from `index.html`,
-  `manifest.json` and `images/`) is not under version control; CI runs
-  `npm run dist` before building the Python package.
+  `manifest.json` and `images/`) is not under version control. CI runs
+  `npm run dist` before building the Python package; `tox -e build` does both
+  locally. The tests fail without the client unless `SKIP_CLIENT_TESTS` is set, as
+  in CI's test jobs, which do not generate it. There is no `setup.py` to make a bare
+  `python -m build` check for the client.
 - The Android app is loaded from `file://` (`AndroidInsecureFileModeEnabled`) and
   allows cleartext traffic, since Mopidy servers are reached via `ws://` and
   `http://` on the local network; `hooks/android_cleartext_traffic.js` sets the
@@ -59,3 +82,9 @@ review process.
 - CI runs inside the unpinned `ghcr.io/mopidy/ci:latest` image, since Mopidy depends
   on PyGObject and the image only provides system libraries; free-threaded and PyPy
   builds are not tested.
+- Without a port in the `Host` header, `$port` follows the first entry of `X-Scheme`
+  or `X-Forwarded-Proto`, not the last as Tornado's `xheaders` would: the header only
+  chooses between 80 and 443 in the title and needs no trust.
+- The `ServerError` message stays in the locale files although no template or
+  script names it: error names from Mopidy.js are translated at run time
+  (`translate(error.name)`).
