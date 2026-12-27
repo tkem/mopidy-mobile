@@ -43,8 +43,19 @@ class IndexHandler(tornado.web.RequestHandler):
     def get_title(self):
         hostname, sep, port = self.request.host.rpartition(":")
         if not sep or not port.isdigit():
-            hostname, port = self.request.host, "80"
+            hostname, port = self.request.host, self.get_default_port()
         return self.__title.safe_substitute(hostname=hostname, port=port)
+
+    def get_default_port(self):
+        # Mopidy's HTTP server does not evaluate the headers of a reverse
+        # proxy, which tell the protocol the client used
+        headers = self.request.headers
+        protocol = headers.get("X-Scheme") or headers.get("X-Forwarded-Proto")
+        if protocol:
+            protocol = protocol.split(",")[0].strip().lower()
+        else:
+            protocol = self.request.protocol
+        return "443" if protocol == "https" else "80"
 
     def get_template_path(self):
         return self.__path

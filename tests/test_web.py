@@ -90,6 +90,29 @@ class WebConfigTest(tornado.testing.AsyncHTTPTestCase):
         response = self.fetch("/manifest.json", headers={"Host": "music.local"})
         self.assertEqual(json.loads(response.body)["name"], "Music on music.local:80")
 
+    def test_default_port_behind_proxy(self):
+        for headers, port in (
+            ({"X-Forwarded-Proto": "https"}, "443"),
+            ({"X-Forwarded-Proto": "HTTPS, http"}, "443"),
+            ({"X-Forwarded-Proto": "http"}, "80"),
+            ({"X-Forwarded-Proto": "http, https"}, "80"),
+            ({"X-Forwarded-Proto": ""}, "80"),
+            ({"X-Scheme": "https"}, "443"),
+            ({"X-Scheme": "https", "X-Forwarded-Proto": "http"}, "443"),
+            ({"X-Scheme": "gopher"}, "80"),
+        ):
+            with self.subTest(headers=headers):
+                headers["Host"] = "music.local"
+                response = self.fetch("/manifest.json", headers=headers)
+                title = json.loads(response.body)["name"]
+                self.assertEqual(title, "Music on music.local:" + port)
+
+    def test_port_behind_proxy(self):
+        headers = {"Host": "music.local:8443", "X-Forwarded-Proto": "https"}
+        response = self.fetch("/manifest.json", headers=headers)
+        title = json.loads(response.body)["name"]
+        self.assertEqual(title, "Music on music.local:8443")
+
 
 class WebEscapingTest(tornado.testing.AsyncHTTPTestCase):
     title = 'Rock & Roll "live" <1> back\\slash'
