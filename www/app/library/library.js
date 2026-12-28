@@ -192,16 +192,15 @@
   module.controller('LibraryController', function(
     $log, $scope, connection, coverart, paging, popoverMenu, popup, router
   ) {
-    // TODO: generic popover menu
     var popover = popoverMenu([{
       text: 'Play now',
-      click: 'popover.hide() && actions.play(track)'
+      click: 'popover.hide().then(trackActions.play)'
     }, {
       text: 'Play next',
-      click: 'popover.hide() && actions.next(track)'
+      click: 'popover.hide().then(trackActions.next)'
     }, {
       text: 'Add to tracklist',
-      click: 'popover.hide() && actions.add(track)'
+      click: 'popover.hide().then(trackActions.add)'
     }, {
       text: 'Add to playlist',
       hellip: true,
@@ -234,6 +233,18 @@
 
     $scope.showInfo = function() {
       return $scope.info($scope.track);
+    };
+
+    $scope.trackActions = {
+      play: function() {
+        return $scope.actions.play($scope.track);
+      },
+      next: function() {
+        return $scope.actions.next($scope.track);
+      },
+      add: function() {
+        return $scope.actions.add($scope.track);
+      }
     };
 
     $scope.showPlaylists = function() {
@@ -468,21 +479,36 @@
 
   /* @ngInject */
   module.controller('LibraryMenuController', function($scope, popoverMenu) {
+    $scope.menuActions = {
+      play: function() {
+        return $scope.actions.play($scope.tracks);
+      },
+      next: function() {
+        return $scope.actions.next($scope.tracks);
+      },
+      add: function() {
+        return $scope.actions.add($scope.tracks);
+      },
+      replace: function() {
+        return $scope.actions.replace($scope.tracks);
+      }
+    };
+
     $scope.popover = popoverMenu([{
       text: 'Play now',
-      click: 'popover.hide() && actions.play(tracks)',
+      click: 'popover.hide().then(menuActions.play)',
       disabled: '!tracks.length'
     }, {
       text: 'Play next',
-      click: 'popover.hide() && actions.next(tracks)',
+      click: 'popover.hide().then(menuActions.next)',
       disabled: '!tracks.length'
     }, {
       text: 'Add to tracklist',
-      click: 'popover.hide() && actions.add(tracks)',
+      click: 'popover.hide().then(menuActions.add)',
       disabled: '!tracks.length'
     }, {
       text: 'Replace tracklist',
-      click: 'popover.hide() && actions.replace(tracks)',
+      click: 'popover.hide().then(menuActions.replace)',
       disabled: '!tracks.length'
     }], {
       scope: $scope

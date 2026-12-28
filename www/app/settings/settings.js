@@ -213,12 +213,12 @@
         model: 'settings.debug'
       }, {
         text: 'Share',
-        click: 'popover.hide() && share()',
+        click: 'popover.hide().then(share)',
         hidden: '!platform.share',
         hellip: true
       }, {
         text: 'Clear',
-        click: 'popover.hide() && clear()'
+        click: 'popover.hide().then(clear)'
       }], {
         scope: $scope
       })
@@ -249,10 +249,10 @@
         hellip: true
       }, {
         text: 'Restart',
-        click: 'popover.hide() && restart()',
+        click: 'popover.hide().then(restart)',
       }, {
         text: 'Exit',
-        click: 'popover.hide() && platform.exitApp()',
+        click: 'popover.hide().then(platform.exitApp)',
         hidden: '!platform.isWebView()'
       }], {
         scope: $scope
@@ -266,7 +266,7 @@
       clearCache: coverart.clearCache,
       popover: popoverMenu([{
         text: 'Clear cache',
-        click: 'popover.hide() && clearCache()'
+        click: 'popover.hide().then(clearCache)'
       }], {
         scope: $scope
       })
