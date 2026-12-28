@@ -1,173 +1,116 @@
+*************
 Mopidy Mobile
-========================================================================
+*************
 
-Mopidy Mobile is a simple, easy to use remote that lets you fully
-control a Mopidy_ music server from your mobile device.  It is
-available as a `Web client extension
-<https://mopidy.com/ext/>`_ and a `hybrid app
-<https://en.wikipedia.org/wiki/Mobile_app#Hybrid_app>`_
-for Android version 7.0 and later.  Users of older Android versions
-may still access the Web extension using Google's `Chrome browser
-<https://play.google.com/store/apps/details?id=com.android.chrome>`_.
-On Apple devices, the Web client should work when running iOS 10 or
-later.
+.. image:: https://img.shields.io/pypi/v/Mopidy-Mobile
+   :target: https://pypi.org/project/Mopidy-Mobile/
+   :alt: Latest PyPI version
 
-In a nutshell, Mopidy Mobile lets you
+.. image:: https://img.shields.io/github/actions/workflow/status/tkem/mopidy-mobile/ci.yml
+   :target: https://github.com/tkem/mopidy-mobile/actions/workflows/ci.yml
+   :alt: CI build status
 
-- browse and search your entire Mopidy music library.
-- search within selected directories only.
-- edit the tracks in the current tracklist.
-- create and edit playlists.
-- retrieve cover art from selected online resources.
-- choose from multiple available user interface languages.
+.. image:: https://img.shields.io/codecov/c/github/tkem/mopidy-mobile/master.svg
+   :target: https://codecov.io/gh/tkem/mopidy-mobile
+   :alt: Test coverage
 
-Additionally, the Android app allows you to
+.. image:: https://img.shields.io/github/license/tkem/mopidy-mobile
+   :target: https://raw.github.com/tkem/mopidy-mobile/master/LICENSE
+   :alt: License
 
-- control playback from your device's lock screen.
-- change volume using your device's hardware buttons.
-- switch between multiple Mopidy servers on your network.
+Mopidy Mobile is a simple remote that lets you fully control a Mopidy_
+music server from your mobile device.  It is available as a `Web
+client extension`_ and an `Android app`_.
+
+    **Important:** Mopidy Mobile is already in extended maintenance
+    mode: it is mostly based on outdated, deprecated and no longer
+    supported technology, even more so regarding the Android app.
+    Bug reports are still welcome, but no new features will be added.
+    If you are new to Mopidy, you may also want to have a look at
+    alternative `Web client extensions`_.
+
+In a nutshell, Mopidy Mobile lets you:
+
+- browse and search your entire Mopidy music library
+- search within selected directories only
+- edit the tracks in the current tracklist
+- create and edit playlists
+- retrieve cover art from the `Cover Art Archive`_
+- choose from multiple available user interface languages
 
 
 Installation
-------------------------------------------------------------------------
+============
 
-The Web extension can be installed from PyPi_ by running::
+Install the Web client extension from PyPI_::
 
   pip install Mopidy-Mobile
 
-The Android app is available from the `Google Play
-<https://play.google.com/store/apps/details?id=at.co.kemmer.mopidy_mobile>`_
-store.  You may also join the `Beta testing program
-<https://play.google.com/apps/testing/at.co.kemmer.mopidy_mobile>`_ to
-preview unreleased versions.
-
-Note that the Web client is designed to be added to your home screen,
-so it is launched in full-screen "app mode".  If you don't know how to
-add a Web application to your home screen, there are plenty of
-instructions available online for both `Android
-<https://www.google.at/search?q=android+chrome+add+to+homescreen>`_
-and `iOS
-<https://www.google.at/search?q=ios+safari+add+to+homescreen>`_.
+The Android app is available from the `Google Play`_ store.  You may
+also join the `Beta testing program`_ to preview unreleased versions.
 
 
 Configuration
-------------------------------------------------------------------------
+=============
 
-The following configuration values are available for the Web
+The following configuration values are available for the Web client
 extension:
 
 - ``mobile/enabled``: Whether the extension should be enabled.
   Defaults to ``true``.
 
-- ``mobile/title``: The Web application's title, which will also be
-  displayed when added to your home screen.  The variables
+- ``mobile/title``: The Web application's title.  The variables
   ``$hostname`` and ``$port`` can be used in the title.  Defaults to
   ``Mopidy Mobile on $hostname``.
 
 - ``mobile/ws_url``: The WebSocket URL used to connect to your Mopidy
   server.  Set this if Mopidy's WebSocket is not available at its
-  default path ``/mopidy/ws/``, for example when using a reverse
-  proxy.
-
-
-Building from Source
-------------------------------------------------------------------------
-
-Mopidy Mobile is built using `Ionic v1
-<https://ionicframework.com/docs/v1/>`_, `AngularJS
-<https://angularjs.org/>`_ and `Apache Cordova
-<https://cordova.apache.org/>`_, so it is recommended to familiarize
-yourself with these before you start.
-
-To build the Mopidy Web extension, you need to have `Node.js
-<https://nodejs.org/>`_ (version 20.17, 22.9 or later) and `npm
-<https://www.npmjs.com/>`_ installed.  Then run::
-
-  npm install
-  npm run dist
-  pip install --editable .
-
-
-
-To build the app for Android, please follow the Cordova `Android
-platform guide
-<https://cordova.apache.org/docs/en/latest/guide/platforms/android/>`_
-to make sure you have everything needed for Android development.
-Mopidy Mobile uses cordova-android 15, which requires JDK 17, the
-Android SDK with SDK Platform 36 and Build Tools 36, and `Gradle
-<https://gradle.org/>`_ for creating the project's Gradle wrapper.
-You can verify your setup with ``npx cordova requirements android``.
-Then run::
-
-  npm install
-  npm run sass
-  npx cordova platform add android
-  npx cordova build android
-
-The app only needs the stylesheets built by ``npm run sass``, so
-``npm run dist`` is not required.  The debug APK is written to
-``platforms/android/app/build/outputs/apk/debug/app-debug.apk``.  To
-install and run the app on a connected device or emulator, use::
-
-  npx cordova run android
-
-Due to lack of resources, iOS is *not* supported, and it is unlikely
-that the app will run unchanged on that platform.  However, being a
-hybrid app, it shouldn't take too much effort to make it work, so
-please feel free to fork and give it a try!
-
-
-Contributing Translations
-------------------------------------------------------------------------
-
-If you'd like to see Mopidy Mobile in *your* native language, start by
-having a look at the existing `translations <./www/app/locale>`_.
-Mopidy Mobile uses `angular-translate
-<https://angular-translate.github.io/>`_ for internationalization, and
-stores translations as simple text files.  Just take one of the
-existing files and replace all foreign language text as you see fit.
-Words within curly brackets ``{...}`` are placeholders, used either
-for variable names (``{name}``) which needn't be translated, or for
-pluralization (``{count, plural, one{1 Sekunde} other{# Sekunden}}``)
-so you can provide different texts for zero (=0), one, or multiple
-(``other``, with ``#`` being replaced by the actual number) seconds or
-tracks.  When you're done, please open a new issue - or even a
-full-fledged pull request, if you like - for submitting your
-translations.
+  default path ``/mopidy/ws``, for example when using a reverse
+  proxy.  Optional.
 
 
 Project Resources
-------------------------------------------------------------------------
+=================
 
-.. image:: https://img.shields.io/pypi/v/Mopidy-Mobile.svg?style=flat
-    :target: https://pypi.python.org/pypi/Mopidy-Mobile/
-    :alt: Latest PyPI version
-
-- `Issue Tracker`_
-- `Source Code`_
-- `Change Log`_
+- `Issue tracker`_
+- `Source code`_
+- `Change log`_
 
 
 License
-------------------------------------------------------------------------
+=======
 
 Copyright (c) 2015-2026 Thomas Kemmer.
-
-Translations: `slimer <https://github.com/slimer/>`_ (Español,
-Català), `Andrzej Raczkowski <https://github.com/araczkowski/>`_
-(Polski), `Peter Kuderjavy <mailto:kuderjavy@gmail.com>`_ (Slovak),
-`Gilbert Brault <https://github.com/gbrault>`_ (Français),
-`wimpie <https://github.com/70MM13>`_ (Nederlands),
-`Tom Aurlund <mailto:tom.aurlund@gmail.com>`_ (Norsk Bokmål).
 
 Licensed under the `Apache License, Version 2.0`_.
 
 
+Credits
+=======
+
+- Original author: `Thomas Kemmer <https://github.com/tkem>`__
+- Current maintainer: `Thomas Kemmer <https://github.com/tkem>`__
+- `Contributors <https://github.com/tkem/mopidy-mobile/graphs/contributors>`_
+- Translations: `slimer <https://github.com/slimer/>`_ (Español,
+  Català), `Andrzej Raczkowski <https://github.com/araczkowski/>`_
+  (Polski), `Peter Kuderjavy <mailto:kuderjavy@gmail.com>`_
+  (Slovenčina), `Gilbert Brault <https://github.com/gbrault>`_
+  (Français), `wimpie <https://github.com/70MM13>`_ (Nederlands), `Tom
+  Aurlund <mailto:tom.aurlund@gmail.com>`_ (Norsk Bokmål)
+
+
 .. _Mopidy: https://mopidy.com/
+.. _Web client extension: https://mopidy.com/ext/
+.. _Web client extensions: https://mopidy.com/ext/
+.. _Android app: https://play.google.com/store/apps/details?id=at.co.kemmer.mopidy_mobile
+.. _Cover Art Archive: https://coverartarchive.org/
 
-.. _PyPI: https://pypi.python.org/pypi/Mopidy-Mobile/
-.. _Issue Tracker: https://github.com/tkem/mopidy-mobile/issues/
-.. _Source Code: https://github.com/tkem/mopidy-mobile/
-.. _Change Log: https://github.com/tkem/mopidy-mobile/blob/master/CHANGELOG.rst
+.. _PyPI: https://pypi.org/project/Mopidy-Mobile/
+.. _Google Play: https://play.google.com/store/apps/details?id=at.co.kemmer.mopidy_mobile
+.. _Beta testing program: https://play.google.com/apps/testing/at.co.kemmer.mopidy_mobile
 
-.. _Apache License, Version 2.0: https://www.apache.org/licenses/LICENSE-2.0
+.. _Source code: https://github.com/tkem/mopidy-mobile
+.. _Issue tracker: https://github.com/tkem/mopidy-mobile/issues
+.. _Change log: https://github.com/tkem/mopidy-mobile/blob/master/CHANGELOG.rst
+
+.. _Apache License, Version 2.0: https://raw.github.com/tkem/mopidy-mobile/master/LICENSE
