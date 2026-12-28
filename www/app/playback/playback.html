@@ -3,6 +3,7 @@
     <button class="button button-clear icon mopidy-mobile-icon-mute"
             ng-class="{'button-assertive': mixer.mute}"
             ng-click="mixer.setMute(!mixer.mute)"
+            ng-hide="mixer.mute == null"
             >
     </button>
   </ion-nav-buttons>
@@ -15,7 +16,8 @@
   </ion-nav-buttons>
 
   <ion-nav-title class="mopidy-mobile-playback">
-    <div class="range">
+    <span ng-show="mixer.volume == null">{{mixer.defaultTitle}}</span>
+    <div class="range" ng-hide="mixer.volume == null">
       <i class="mopidy-mobile-icon-volume-low"></i>
       <input ng-change="mixer.changeVolume()"
              ng-model="mixer.volume"

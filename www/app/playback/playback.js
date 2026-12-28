@@ -323,14 +323,23 @@
     var scope = angular.extend(this, {
       volume: 0,
       pending: false,
-      mute:false
+      mute:false,
+      defaultTitle: null
     });
+
+    // shown instead of the volume control if the mixer is disabled
+    function getDefaultTitle(mopidy) {
+      return mopidy.getVersion().then(function(version) {
+        return 'Mopidy ' + version;
+      });
+    }
 
     $scope.$on('connection:state:online', function() {
       connection(function(mopidy) {
         return $q.all({
           mute: mopidy.mixer.getMute(),
-          volume: mopidy.mixer.getVolume()
+          volume: mopidy.mixer.getVolume(),
+          defaultTitle: getDefaultTitle(mopidy)
         });
       }).then(function(results) {
         angular.extend(scope, results);
@@ -391,7 +400,8 @@
     connection(function(mopidy) {
       return $q.all({
         mute: mopidy.mixer.getMute(),
-        volume: mopidy.mixer.getVolume()
+        volume: mopidy.mixer.getVolume(),
+        defaultTitle: getDefaultTitle(mopidy)
       });
     }).then(function(results) {
       angular.extend(scope, results);
