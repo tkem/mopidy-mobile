@@ -13,34 +13,33 @@ overrides files for the app. Single maintainer; `master` is the release branch a
 Run Python checks through `tox`, never bare `pytest`, `ruff` or `pyright`:
 
 ```bash
-tox -p auto                           # default environments, as CI does
+tox -p auto                           # tests need npm run dist or SKIP_CLIENT_TESTS=1
 tox -e py -- -k config                # tests; posargs go to pytest
-tox -e pyright                        # not in envlist yet: still fails
 npm install                           # also runs Bower and bundles mopidy.js
-npm run lint                          # jshint on www/app and merges
-npm run dist                          # build the Web client into mopidy_mobile/www
+npm run lint                          # jshint, and check-locales.js on the locales
+npm run dist                          # clean, then build mopidy_mobile/www
+tox -e build                          # npm run dist, then the package into dist/
 npm run sass && npx cordova platform add android && npx cordova build android
 ```
 
 Installing Mopidy builds PyGObject, which needs the GObject introspection and cairo
-headers (`libgirepository-2.0-dev`, `libcairo2-dev`, `pkg-config` on Debian/Ubuntu).
-Alternatively, install the distribution's `python3-gi` and `python3-cairo` and run
-tox with `VIRTUALENV_SYSTEM_SITE_PACKAGES=true` on a system Python ≥ 3.13; the
-`system_site_packages` setting in `tox.ini` stays commented out.
+headers (`libgirepository-2.0-dev`, `libcairo2-dev`, `pkg-config` on Debian/Ubuntu),
+or the distribution's `python3-gi` and `python3-cairo` with a system Python ≥ 3.13
+and `VIRTUALENV_SYSTEM_SITE_PACKAGES=true`; `system_site_packages` stays disabled.
 `npm install` needs `registry.bower.io`; without it, use `npm ci --ignore-scripts`
-and `npm run lib`, which is enough for `npm run lint` but not for `sass` or `dist`.
+and `npm run lib`: enough for `npm run lint`, not for `sass` or `dist`.
 The app needs JDK 17, Android SDK Platform 36, Build Tools 36 and Gradle.
 CI (GitHub Actions on `tkem/mopidy-mobile`, every push) builds the package with the
-generated client, runs each `tox` environment on CPython 3.13, 3.14 and 3.15 with uv
-inside the `ghcr.io/mopidy/ci` container, and builds the debug APK; without `gh`, see
+generated client and the debug APK, and runs `npm run lint` and each `tox` environment
+on CPython 3.13 to 3.15 with uv in `ghcr.io/mopidy/ci`, without the client tests; see
 `https://api.github.com/repos/tkem/mopidy-mobile/actions/runs?branch=<branch>`.
-Coverage is reported to Codecov and is low; see `.github/copilot-review.md`.
+Coverage is reported to Codecov; see `.github/copilot-review.md`.
 
 ## Code Style
 
 - Python: `ruff check` and `ruff format` with the default rules; no `noqa` comments
-  and no type annotations; keep the code compatible with pyright's `standard` mode
-  where it is cheap to do so. Private state uses double-underscore names.
+  and no type annotations, yet the code must pass pyright's `standard` mode (in the
+  envlist and CI). Private state uses double-underscore names.
 - JavaScript: ES2015 (`.jshintrc`: `esversion: 6`, single quotes, `curly`) without a
   transpiler, so nothing newer such as `async`; one IIFE per file that receives its
   AngularJS module. Injected functions that use `this` stay plain functions.
@@ -67,8 +66,8 @@ Coverage is reported to Codecov and is low; see `.github/copilot-review.md`.
 - All Mopidy calls go through `connection(function(mopidy) {...})`, which shows the
   loading indicator, applies the request timeout and lets the user retry. Mopidy
   events arrive as `connection:event:<name>` and `connection:state:<name>` broadcasts.
-- `www/app/services/mopidy.js` adapts older servers (Mopidy 1.x) for the app; the
-  extension itself requires Mopidy ≥ 4.
+- `www/app/services/mopidy.js` adapts older servers (Mopidy 1.x), for the app only.
+- Menu entries act after the menu has hidden: `popover.hide().then(fn)`, never `&&`.
 - User settings are one JSON object under the `mopidy-mobile` key in `localStorage`.
   The app is loaded from `file://` (`AndroidInsecureFileModeEnabled`), which keeps
   that storage across updates; changing the scheme or the key loses saved servers.
