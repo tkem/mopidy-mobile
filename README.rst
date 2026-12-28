@@ -23,11 +23,11 @@ music server from your mobile device.  It is available as a `Web
 client extension`_ and an `Android app`_.
 
     **Important:** Mopidy Mobile is already in extended maintenance
-    mode: it is mostly based on outdated, deprecated and no longer
-    supported technology, even more so regarding the Android app.
-    Bug reports are still welcome, but no new features will be added.
-    If you are new to Mopidy, you may also want to have a look at
-    alternative `Web client extensions`_.
+    mode: it is mostly based on deprecated and no longer supported
+    technology, and the user interface is showing its age.  Bug reports
+    are still welcome, but no new features will be added.  If you are
+    new to Mopidy, you may also want to have a look at alternative `Web
+    client extensions`_.
 
 In a nutshell, Mopidy Mobile lets you:
 
@@ -66,7 +66,7 @@ extension:
 - ``mobile/ws_url``: The WebSocket URL used to connect to your Mopidy
   server.  Set this if Mopidy's WebSocket is not available at its
   default path ``/mopidy/ws``, for example when using a reverse
-  proxy.  Optional.
+  proxy.  Empty by default.
 
 
 Project Resources
