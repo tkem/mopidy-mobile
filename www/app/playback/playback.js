@@ -156,7 +156,7 @@
       // FIXME: calling previous() while stopped triggers no events
       var state = $scope.state;
       return connection(function(mopidy) {
-        mopidy.playback.previous().then(function() {
+        return mopidy.playback.previous().then(function() {
           if (state === 'stopped') {
             mopidy.playback.getCurrentTlTrack().then(setCurrentTlTrack);
           }
