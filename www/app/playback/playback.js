@@ -410,11 +410,18 @@
 
   /* @ngInject */
   module.controller('PlaybackMenuCtrl', function(connection, popoverMenu, popup, $scope) {
+    // Popups get a scope of their own, since setting their values on $scope
+    // would hide the playback view's current track from the menu.
+    function showPopup(title, templateUrl, values, buttons) {
+      var scope = angular.extend($scope.$new(), values);
+      return popup.fromTemplateUrl(title, templateUrl, scope, buttons).finally(function() {
+        scope.$destroy();
+      });
+    }
+
     angular.extend($scope, {
       info: function(track) {
-        // FIXME: more elegant way of passing track?
-        $scope.track = track;
-        popup.fromTemplateUrl('Track info', 'app/main/trackinfo.html', $scope, [
+        showPopup('Track info', 'app/main/trackinfo.html', {track: track}, [
           {text: 'OK', type: 'button-positive'}
         ]);
       },
@@ -428,10 +435,8 @@
         return connection(function(mopidy) {
           return mopidy.playlists.asList();
         }).then(function(playlists) {
-          // FIXME: pass arguments to popup...
-          $scope.track = track;
-          $scope.playlists = playlists;
-          popup.fromTemplateUrl('Add to playlist', 'app/playlists/select.html', $scope, [
+          var values = {track: track, playlists: playlists};
+          showPopup('Add to playlist', 'app/playlists/select.html', values, [
             {text: 'Cancel', type: 'button-assertive'}
           ]);
         });
@@ -439,11 +444,13 @@
       popover: popoverMenu([{
         text: 'Add to playlist',
         hellip: true,
-        click: 'popover.hide().then(showPlaylists)'
+        click: 'popover.hide().then(showPlaylists)',
+        disabled: '!track'
       }, {
         text: 'Show track info',
         hellip: true,
-        click: 'popover.hide().then(showInfo)'
+        click: 'popover.hide().then(showInfo)',
+        disabled: '!track'
       }], {
         scope: $scope
       })
